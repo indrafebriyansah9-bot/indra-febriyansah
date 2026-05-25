@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub • Web Development Course (Statis)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f7fa;
+            line-height: 1.5;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-daftar {
+            background-color: #2563eb;
+            color: white;
+            border-radius: 25px;
+            padding: 8px 20px;
+            border: none;
+            font-weight: 500;
+        }
+        .btn-daftar:hover {
+            background-color: #1d4ed8;
+            color: white;
+        }
+        /* mobile toggle (tanpa JS, cukup media query tumpuk) */
+        @media (max-width: 700px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+        /* ========== HEADER (existing) ========== */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+        .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 28px 20px;
+        }
+
+        /* ========== PROGRESS CARD ========== */
+        .progress-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f6;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            width: 15%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 10px;
+        }
+        .progress-note {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* ========== GRID 2 KOLOM ========== */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 28px;
+        }
+
+        /* ========== CONTENT CARD ========== */
+        .content-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 28px;
+            border: 1px solid #eef2f6;
+        }
+        .content-card .content-body {
+            padding: 24px;
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .content-card p {
+            color: #334155;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .materi-list {
+            list-style: none;
+            margin: 16px 0;
+        }
+        .materi-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .materi-list li i {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .badge-list span {
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            background: white;
+            border-radius: 28px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+            border: 1px solid #eef2f6;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            margin-bottom: 16px;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            color: #334155;
+        }
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0;
+        }
+        .tool-tag {
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        hr {
+            margin: 16px 0;
+            border-color: #edf2f7;
+        }
+        .btn-download {
+            background: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-download:hover {
+            background: #1e293b;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        .footer-credit {
+            margin-top: 6px;
+            font-size: 0.65rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 750px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .stats {
+                gap: 12px;
+            }
+        }
+        .info-note {
+            background: #fefce8;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            text-align: center;
+            color: #854d0e;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-code"></i> LearnHub
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kelas.html">Kelas</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="#" class="btn-daftar">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HEADER ========== -->
+    <div class="header">
+        <div class="badge">💻 Web Development Path</div>
+        <h1>Full-Stack Web Developer Bootcamp</h1>
+        <p>HTML, CSS, JavaScript, React, Node.js — bangun website profesional dari nol hingga deploy</p>
+        <div class="stats">
+            <span class="stat">📘 60+ modul</span>
+            <span class="stat">⏱️ 50 jam materi</span>
+            <span class="stat">🏅 Sertifikat + Proyek</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- progress bar statis -->
+        <div class="progress-card">
+            <div class="progress-label">
+                <span>📈 Progress belajar (ilustrasi)</span>
+                <span>15% · 2 dari 15 materi</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-note">
+                ✅ Pelajari materi secara runtut. Tandai selesai secara manual.
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Kolom kiri: penjelasan kursus -->
+            <div>
+                <div class="content-card">
+                    <div class="content-body">
+                        <h3>🌐 Tentang Kursus</h3>
+                        <p>Kelas Web Development dirancang untuk membekali Anda dengan kemampuan membangun website modern dari nol. Anda akan belajar front-end (HTML, CSS, JavaScript, React) dan back-end (Node.js, Express, Database) hingga deployment aplikasi web. Cocok untuk pemula yang ingin menjadi full-stack developer.</p>
+                        
+                        <h3>📚 Apa yang Akan Dipelajari</h3>
+                        <ul class="materi-list">
+                            <li><i>✓</i> Dasar HTML & CSS (Flexbox, Grid, Responsive Design)</li>
+                            <li><i>✓</i> JavaScript Fundamental (ES6, DOM, Async/Await)</li>
+                            <li><i>✓</i> Front-End Framework: React.js (Hooks, State, Router)</li>
+                            <li><i>✓</i> Back-End dengan Node.js & Express.js</li>
+                            <li><i>✓</i> Database (MySQL, MongoDB, ORM)</li>
+                            <li><i>✓</i> RESTful API & Autentikasi JWT</li>
+                            <li><i>✓</i> Deployment ke Vercel, Netlify, dan AWS</li>
+                            <li><i>✓</i> Proyek Akhir: Aplikasi Full-Stack (MERN)</li>
+                        </ul>
+
+                        <h3>✨ Keunggulan Kelas</h3>
+                        <ul class="materi-list">
+                            <li><i>✓</i> Proyek portfolio (website portofolio, toko online, blog)</li>
+                            <li><i>✓</i> Sertifikat Full-Stack Web Developer</li>
+                            <li><i>✓</i> Akses seumur hidup ke semua materi & update</li>
+                            <li><i>✓</i> Forum diskusi dengan mentor dan alumni</li>
+                            <li><i>✓</i> Bonus: Template website premium & source code lengkap</li>
+                        </ul>
+
+                        <h3>📊 Statistik Kelas</h3>
+                        <div class="badge-list">
+                            <span>🎓 3.200+ siswa</span>
+                            <span>⭐ 4.9 rating</span>
+                            <span>📚 65 modul</span>
+                            <span>⏱️ 50 jam belajar</span>
+                            <span>🏆 5 proyek akhir</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar kanan -->
+            <div class="sidebar">
+                <h4>📌 Ringkasan Kursus</h4>
+                <div class="info-row">🎓 <span>3.200+ siswa · Rating 4.9⭐</span></div>
+                <div class="info-row">📜 <span>Sertifikat + proyek portfolio</span></div>
+                <div class="info-row">💻 <span>Akses seumur hidup & update</span></div>
+                <hr>
+                <h4>🛠️ Tools & Teknologi</h4>
+                <div class="tool-list">
+                    <span class="tool-tag">HTML5</span>
+                    <span class="tool-tag">CSS3</span>
+                    <span class="tool-tag">JavaScript</span>
+                    <span class="tool-tag">React.js</span>
+                    <span class="tool-tag">Node.js</span>
+                    <span class="tool-tag">Express.js</span>
+                    <span class="tool-tag">MongoDB</span>
+                    <span class="tool-tag">MySQL</span>
+                    <span class="tool-tag">Git & GitHub</span>
+                    <span class="tool-tag">Vercel</span>
+                </div>
+                <div class="info-note">
+                    💡 Panduan: Pelajari modul berurutan, praktik langsung dengan coding setiap hari.
+                </div>
+                <a href="#" class="btn-download" onclick="alert('📥 Modul PDF & source code bisa diunduh setelah registrasi. Terima kasih!'); return false;">
+                    📥 Download Syllabus & Source Code
+                </a>
+                <p class="footer-credit">✨ Statis — tanpa video, fokus pada materi & praktik</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 LearnHub — Kuasai Web Development dari dasar hingga full-stack.</p>
+        <p class="footer-credit">📧 hello@learnhub.id | 🌐 #JadiWebDeveloper</p>
+    </footer>
+
+    <!-- Font Awesome untuk ikon navbar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+</body>
+</html>

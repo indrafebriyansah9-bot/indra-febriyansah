@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub • Generative AI Engineer (Langkah-Langkah)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f8fafc;
+            line-height: 1.5;
+        }
+        /* navbar */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #0f172a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-daftar {
+            background: #0f172a;
+            color: white !important;
+            padding: 6px 18px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+        }
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+        .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        /* container */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        /* progress */
+        .progress-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 10px;
+        }
+        /* grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 28px;
+        }
+        /* content card */
+        .content-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .step {
+            border-left: 3px solid #2563eb;
+            padding: 8px 0 8px 16px;
+            background: #fefefe;
+        }
+        .step strong {
+            font-size: 1rem;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .step p {
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        /* sidebar - semua inline style sudah dipindah ke sini */
+        .sidebar {
+            background: white;
+            border-radius: 28px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .info-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+        .sidebar hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .tool-tags span {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+        .note {
+            background: #fefce8;
+            padding: 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            text-align: center;
+            color: #854d0e;
+        }
+        .btn-download {
+            background: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            cursor: pointer;
+            border: none;
+        }
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        .footer-credit {
+            margin-top: 4px;
+        }
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-code">LearnHub</i>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kelas.html">Kelas</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="daftar.html" class="btn-daftar">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- header -->
+    <div class="header">
+        <div class="badge">🤖 Gen AI Engineer Path</div>
+        <h1>Generative AI Engineer Bootcamp</h1>
+        <p>LLM, Prompt Engineering, RAG, Fine-tuning — bangun aplikasi AI generatif canggih</p>
+        <div class="stats">
+            <span class="stat">📘 50+ modul</span>
+            <span class="stat">⏱️ 56 jam materi</span>
+            <span class="stat">🏅 Sertifikat + Proyek</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- progress card -->
+        <div class="progress-card">
+            <div class="progress-label">
+                <span>📈 Progress belajar (ilustrasi)</span>
+                <span>20% · 2 dari 10 langkah</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- kolom kiri: langkah-langkah -->
+            <div class="content-card">
+                <h3>📋 8 Langkah Menjadi Gen AI Engineer</h3>
+                <div class="step-list">
+                    <div class="step"><strong>1. Kuasai Python & Dasar AI</strong><p>Pelajari Python, NumPy, Pandas, dan konsep machine learning dasar.</p></div>
+                    <div class="step"><strong>2. Pahami Arsitektur LLM & Transformer</strong><p>Pelajari attention mechanism, GPT, Llama, Gemini.</p></div>
+                    <div class="step"><strong>3. Kuasai Prompt Engineering</strong><p>Zero-shot, few-shot, chain-of-thought, dan teknik prompting lanjutan.</p></div>
+                    <div class="step"><strong>4. Integrasi API & Buat Chatbot</strong><p>Gunakan OpenAI API, buat chatbot dengan Streamlit/Gradio.</p></div>
+                    <div class="step"><strong>5. Bangun RAG (Retrieval Augmented Generation)</strong><p>Gunakan LangChain + ChromaDB untuk tanya jawab dokumen.</p></div>
+                    <div class="step"><strong>6. Fine-tuning Model dengan LoRA/QLoRA</strong><p>Sesuaikan model open-source dengan dataset custom di Colab.</p></div>
+                    <div class="step"><strong>7. Deployment & Optimasi</strong><p>Deploy model dengan FastAPI, Docker, atau Hugging Face Spaces.</p></div>
+                    <div class="step"><strong>8. Proyek Portofolio Akhir</strong><p>Bangun aplikasi Gen AI end-to-end (chatbot + RAG) dan publikasikan.</p></div>
+                </div>
+            </div>
+
+            <!-- sidebar kanan (sudah diperbaiki, tanpa inline style) -->
+            <div class="sidebar">
+                <h4>📌 Ringkasan</h4>
+                <div class="info-row">🎯 8 langkah bertahap</div>
+                <div class="info-row">⏱️ Estimasi 6-8 minggu</div>
+                <div class="info-row">🏆 Hasil: 2 proyek portofolio</div>
+                <!-- hr tanpa inline style, CSS sudah diatur -->
+                <hr>
+                <h4>🛠️ Tools yang dipelajari</h4>
+                <div class="tool-tags">
+                    <span>Python</span><span>OpenAI API</span><span>LangChain</span>
+                    <span>Hugging Face</span><span>ChromaDB</span><span>Streamlit</span>
+                    <span>FastAPI</span><span>Docker</span>
+                </div>
+                <div class="note">
+                    💡 Tips: Kerjakan satu langkah setiap minggu, praktik langsung dengan kode.
+                </div>
+                <!-- perbaikan tag a: class dan onclick diperbaiki -->
+                <a href="#" class="btn-download" onclick="alert('Silakan registrasi untuk download panduan lengkap'); return false;">
+                    📥 Download Roadmap PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer (inline style dihapus, menggunakan class) -->
+    <footer>
+        <p>© 2025 LearnHub – Panduan menjadi Generative AI Engineer</p>
+        <p class="footer-credit">📧 hello@learnhub.id</p>
+    </footer>
+
+    <!-- FontAwesome untuk ikon -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <script>
+        // interaksi navbar sederhana
+        document.querySelectorAll('.nav-links a, .navbar-brand, .btn-daftar').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(link.classList && link.classList.contains('btn-daftar')) {
+                    e.preventDefault();
+                    alert('Pendaftaran akan segera dibuka. Terima kasih!');
+                } else if(link.tagName === 'A') {
+                    e.preventDefault();
+                    alert('Halaman sedang dalam pengembangan.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub • Pilihan Karir di Dunia Teknologi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f8fafc;
+            line-height: 1.5;
+        }
+        /* navbar */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #0f172a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-daftar {
+            background: #0f172a;
+            color: white !important;
+            padding: 6px 18px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+        }
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+        .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        /* container */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        /* progress */
+        .progress-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 10px;
+        }
+        /* grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 28px;
+        }
+        /* content card */
+        .content-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .career-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .career-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+        .career-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .career-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .career-title i {
+            font-size: 1.3rem;
+        }
+        .career-desc {
+            color: #334155;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .career-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .skill-badge {
+            background: #eef2ff;
+            color: #2563eb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .salary {
+            font-size: 0.8rem;
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        /* sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 28px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .info-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+        .sidebar hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .trend-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        .trend-list li {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #334155;
+        }
+        .btn-download {
+            background: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            cursor: pointer;
+            border: none;
+        }
+        .note {
+            background: #fefce8;
+            padding: 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            text-align: center;
+            color: #854d0e;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        .footer-credit {
+            margin-top: 4px;
+        }
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-code"></i> LearnHub
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="kelas.html">Kelas</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="daftar.html" class="btn-daftar">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- header -->
+    <div class="header">
+        <div class="badge">💼 Pilihan Karir</div>
+        <h1>Karir di Dunia Teknologi</h1>
+        <p>Temukan profesi yang sesuai dengan minat dan bakatmu. Setiap karir memiliki tantangan dan prospek yang cerah.</p>
+        <div class="stats">
+            <span class="stat">🔥 15+ Profesi</span>
+            <span class="stat">📈 Prospek Tinggi</span>
+            <span class="stat">💰 Gaji Kompetitif</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- progress card sebagai info tren -->
+        <div class="progress-card">
+            <div class="progress-label">
+                <span>🔥 Tren Pekerjaan Tech 2025</span>
+                <span>Permintaan Tertinggi</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- kolom kiri: daftar karir -->
+            <div class="content-card">
+                <h3>📌 Profesi Teknologi Paling Dicari</h3>
+                <div class="career-list">
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-brain"></i> AI / Machine Learning Engineer</div>
+                        <div class="career-desc">Membangun dan mengembangkan model AI, deep learning, serta sistem cerdas. Bertanggung jawab atas siklus hidup model dari data hingga deployment.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">TensorFlow</span>
+                            <span class="skill-badge">PyTorch</span>
+                            <span class="skill-badge">Scikit-learn</span>
+                            <span class="skill-badge">SQL</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp8jt - 25jt/bulan (junior-senior)</div>
+                    </div>
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-robot"></i> Generative AI Engineer</div>
+                        <div class="career-desc">Spesialisasi di LLM, prompt engineering, RAG, fine-tuning, dan aplikasi generative AI seperti chatbot, image generator.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">OpenAI API</span>
+                            <span class="skill-badge">LangChain</span>
+                            <span class="skill-badge">Hugging Face</span>
+                            <span class="skill-badge">Vector DB</span>
+                            <span class="skill-badge">FastAPI</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp10jt - 30jt/bulan</div>
+                    </div>
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-cloud-upload-alt"></i> MLOps Engineer</div>
+                        <div class="career-desc">Mengotomatisasi pipeline ML, deployment, monitoring, dan CI/CD untuk model machine learning di production.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">Docker</span>
+                            <span class="skill-badge">Kubernetes</span>
+                            <span class="skill-badge">MLflow</span>
+                            <span class="skill-badge">Airflow</span>
+                            <span class="skill-badge">GitHub Actions</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp9jt - 28jt/bulan</div>
+                    </div>
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-laptop-code"></i> Full Stack Web Developer</div>
+                        <div class="career-desc">Membangun aplikasi web dari frontend hingga backend, integrasi database, dan deployment.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">React/Vue</span>
+                            <span class="skill-badge">Node.js/Python</span>
+                            <span class="skill-badge">MongoDB/PostgreSQL</span>
+                            <span class="skill-badge">REST API</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp6jt - 20jt/bulan</div>
+                    </div>
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-chart-line"></i> Data Scientist</div>
+                        <div class="career-desc">Menganalisis data, membuat model prediktif, dan memberikan insight bisnis berbasis data.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">Pandas</span>
+                            <span class="skill-badge">Statistics</span>
+                            <span class="skill-badge">Tableau</span>
+                            <span class="skill-badge">SQL</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp7jt - 22jt/bulan</div>
+                    </div>
+                    <div class="career-item">
+                        <div class="career-title"><i class="fas fa-shield-alt"></i> Cyber Security Engineer</div>
+                        <div class="career-desc">Melindungi sistem dan data dari serangan siber, melakukan penetration testing, dan keamanan infrastruktur.</div>
+                        <div class="career-skills">
+                            <span class="skill-badge">Network Security</span>
+                            <span class="skill-badge">Kali Linux</span>
+                            <span class="skill-badge">Ethical Hacking</span>
+                            <span class="skill-badge">Firewall</span>
+                        </div>
+                        <div class="salary">💰 Estimasi gaji: Rp8jt - 25jt/bulan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- sidebar kanan -->
+            <div class="sidebar">
+                <h4>📊 Prospek Karir</h4>
+                <div class="info-row">🚀 Pertumbuhan lapangan kerja IT: +22% per tahun</div>
+                <div class="info-row">🏆 8 dari 10 perusahaan butuh talenta digital</div>
+                <div class="info-row">🌏 Remote work tersedia luas</div>
+                <hr>
+                <h4>📌 Tips Memilih Karir</h4>
+                <ul class="trend-list">
+                    <li>✓ Kenali minat dan kekuatanmu</li>
+                    <li>✓ Pelajari roadmap masing-masing profesi</li>
+                    <li>✓ Ikuti tren industri (AI, cloud, data)</li>
+                    <li>✓ Bangun portofolio proyek nyata</li>
+                    <li>✓ Ikut sertifikasi dan komunitas</li>
+                </ul>
+                <div class="note">
+                    💡 Rekomendasi: Mulai dari role yang sesuai dengan kemampuan saat ini, lalu terus upgrade skill.
+                </div>
+                <a href="#" class="btn-download" onclick="alert('Silakan registrasi untuk download panduan lengkap'); return false;">
+                    📥 Download Panduan Karir PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <p>© 2025 LearnHub – Informasi Karir Teknologi Terkini</p>
+        <p class="footer-credit">📧 career@learnhub.id | 🌐 #KarirTeknologi</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+    <script>
+        document.querySelectorAll('.nav-links a, .navbar-brand, .btn-daftar').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(link.classList && link.classList.contains('btn-daftar')) {
+                    e.preventDefault();
+                    alert('Pendaftaran akan segera dibuka. Terima kasih!');
+                } else if(link.tagName === 'A') {
+                    e.preventDefault();
+                    alert('Halaman sedang dalam pengembangan.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

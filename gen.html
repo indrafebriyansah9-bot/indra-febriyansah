@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub • Langkah Jadi Gen AI Engineer</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            line-height: 1.5;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #0f172a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-daftar {
+            background: #0f172a;
+            color: white !important;
+            padding: 6px 18px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .btn-daftar:hover {
+            background: #1e293b;
+        }
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ========== KONTEN UTAMA ========== */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        .progress-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+            background: #2563eb;
+            border-radius: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 28px;
+        }
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .step {
+            border-left: 3px solid #2563eb;
+            padding: 8px 0 8px 16px;
+            background: #fefefe;
+        }
+        .step strong {
+            font-size: 1rem;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .step p {
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        /* ========== SIDEBAR (diperbaiki, tanpa inline style) ========== */
+        .sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .info-row {
+            display: flex;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+        .sidebar hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .tool-tags span {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+        .btn-download {
+            background: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            cursor: pointer;
+            border: none;
+        }
+        .note {
+            background: #fefce8;
+            padding: 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        /* ========== FOOTER (tanpa inline style) ========== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        footer p {
+            margin-top: 4px;
+        }
+        .footer-email {
+            margin-top: 4px;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="navbar-brand">
+            <i class="fas fa-code"></i> LearnHub
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="kelas.html">Kelas</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="#" class="btn-daftar">Daftar</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Header -->
+<div class="header">
+    <h1>Langkah Menjadi Gen AI Engineer</h1>
+    <p>Ikuti 8 langkah sederhana dari dasar hingga punya proyek AI generatif</p>
+</div>
+
+<div class="main-container">
+    <!-- progress bar ilustrasi -->
+    <div class="progress-card">
+        <div class="progress-label">
+            <span>📈 Progress belajar</span>
+            <span>20% · 2 dari 10 langkah</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- kolom kiri: 8 langkah -->
+        <div class="content-card">
+            <h3>📋 8 Langkah Praktis</h3>
+            <div class="step-list">
+                <div class="step">
+                    <strong>1. Kuasai Python dasar</strong>
+                    <p>Pelajari variabel, fungsi, OOP, dan library populer (NumPy, Pandas).</p>
+                </div>
+                <div class="step">
+                    <strong>2. Pahami konsep AI & LLM</strong>
+                    <p>Pelajari transformer, attention, dan cara kerja GPT/Llama.</p>
+                </div>
+                <div class="step">
+                    <strong>3. Belajar Prompt Engineering</strong>
+                    <p>Zero-shot, few-shot, chain-of-thought. Latihan dengan API OpenAI.</p>
+                </div>
+                <div class="step">
+                    <strong>4. Integrasi API & buat chatbot</strong>
+                    <p>Buat chatbot sederhana dengan Streamlit atau Gradio.</p>
+                </div>
+                <div class="step">
+                    <strong>5. Bangun RAG (Retrieval Augmented Generation)</strong>
+                    <p>Gunakan ChromaDB + LangChain untuk sistem tanya jawab dokumen.</p>
+                </div>
+                <div class="step">
+                    <strong>6. Fine-tuning model (LoRA)</strong>
+                    <p>Sesuaikan model open-source dengan dataset sendiri (Colab).</p>
+                </div>
+                <div class="step">
+                    <strong>7. Deployment API & aplikasi</strong>
+                    <p>Deploy dengan FastAPI + Docker ke Hugging Face Spaces.</p>
+                </div>
+                <div class="step">
+                    <strong>8. Proyek portofolio lengkap</strong>
+                    <p>Buat asisten AI + RAG, tulis dokumentasi, dan unggah ke GitHub.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SIDEBAR KANAN (diperbaiki, tanpa inline style) ========== -->
+        <div class="sidebar">
+            <h4>📌 Ringkasan</h4>
+            <div class="info-row">🎯 8 langkah bertahap</div>
+            <div class="info-row">⏱️ Estimasi 6-8 minggu</div>
+            <div class="info-row">🏆 Hasil: 2 proyek portofolio</div>
+            <hr> <!-- sekarang menggunakan CSS class, inline style dihapus -->
+            <h4>🛠️ Tools yang dipelajari</h4>
+            <div class="tool-tags">
+                <span>Python</span><span>OpenAI API</span><span>LangChain</span>
+                <span>Hugging Face</span><span>ChromaDB</span><span>Streamlit</span>
+                <span>FastAPI</span><span>Docker</span>
+            </div>
+            <div class="note">
+                💡 Tips: Kerjakan satu langkah setiap minggu, praktik langsung dengan kode.
+            </div>
+            <a href="#" class="btn-download" onclick="alert('Silakan registrasi untuk download panduan lengkap'); return false;">
+                📥 Download Roadmap PDF
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ========== FOOTER (diperbaiki, tanpa inline style) ========== -->
+<footer>
+    <p>© 2025 LearnHub – Panduan menjadi Generative AI Engineer</p>
+    <p class="footer-email">📧 hello@learnhub.id</p>
+</footer>
+<script>
+    const brand = document.querySelector('.navbar-brand');
+    if(brand) {
+        brand.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('LearnHub - Platform Belajar Gen AI');
+        });
+    }
+</script>
+</body>
+</html>

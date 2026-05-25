@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub • AI Engineer Bootcamp (Langkah-Langkah)</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f8fafc;
+            line-height: 1.5;
+        }
+        /* navbar */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 20px;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #0f172a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .btn-daftar {
+            background: #0f172a;
+            color: white !important;
+            padding: 6px 18px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        @media (max-width: 600px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+        }
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .header p {
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 8px auto 0;
+        }
+        .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+        /* container utama */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        /* progress card */
+        .progress-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 10px;
+        }
+        .progress-note {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        /* grid 2 kolom */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 28px;
+        }
+        /* content card untuk langkah-langkah */
+        .content-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .content-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .step {
+            border-left: 3px solid #2563eb;
+            padding: 8px 0 8px 16px;
+            background: #fefefe;
+        }
+        .step strong {
+            font-size: 1rem;
+            color: #0f172a;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .step p {
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0 0;
+        }
+        .badge-list span {
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        /* sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 28px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+        .sidebar h4 {
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .info-row {
+            display: flex;
+            gap: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            color: #334155;
+            align-items: center;
+        }
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .tool-tags span {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+        .note {
+            background: #fefce8;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-top: 16px;
+            text-align: center;
+            color: #854d0e;
+        }
+        .sidebar hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        .btn-download {
+            background: #0f172a;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            cursor: pointer;
+            border: none;
+        }
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+        }
+        .footer-credit {
+            margin-top: 4px;
+        }
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="navbar-brand">
+            <i class="fas fa-code"></i> LearnHub
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="kelas.html">Kelas</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="daftar.html" class="btn-daftar">Daftar</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== HEADER ========== -->
+<div class="header">
+    <div class="badge">🧠 AI Engineer Path</div>
+    <h1>AI Engineer Bootcamp</h1>
+    <p>Machine Learning, Deep Learning, NLP, MLOps — dari dasar hingga deployment model AI</p>
+    <div class="stats">
+        <span class="stat">📘 45+ modul</span>
+        <span class="stat">⏱️ 42 jam materi</span>
+        <span class="stat">🏅 Sertifikat + Proyek</span>
+    </div>
+</div>
+
+<div class="main-container">
+    <!-- progress bar statis -->
+    <div class="progress-card">
+        <div class="progress-label">
+            <span>📈 Progress belajar (ilustrasi)</span>
+            <span>20% · 2 dari 10 langkah</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="progress-note">
+            ✅ Pelajari materi secara runtut. Tandai selesai secara manual.
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- kolom kiri: langkah-langkah menjadi AI Engineer -->
+        <div class="content-card">
+            <h3>📋 10 Langkah Menjadi AI Engineer</h3>
+            <div class="step-list">
+                <div class="step">
+                    <strong>1. Kuasai Python & Dasar Pemrograman</strong>
+                    <p>Pelajari Python, struktur data, fungsi, OOP, dan library dasar (NumPy, Pandas).</p>
+                </div>
+                <div class="step">
+                    <strong>2. Pahami Matematika untuk AI</strong>
+                    <p>Aljabar linear, kalkulus, probabilitas, dan statistika dasar.</p>
+                </div>
+                <div class="step">
+                    <strong>3. Eksplorasi Data & Visualisasi</strong>
+                    <p>Gunakan Pandas, Matplotlib, Seaborn untuk analisis eksploratif.</p>
+                </div>
+                <div class="step">
+                    <strong>4. Machine Learning Klasik</strong>
+                    <p>Pelajari supervised & unsupervised learning dengan Scikit-learn (regresi, klasifikasi, clustering).</p>
+                </div>
+                <div class="step">
+                    <strong>5. Deep Learning dengan TensorFlow & PyTorch</strong>
+                    <p>Neural network, CNN, RNN, dan transfer learning.</p>
+                </div>
+                <div class="step">
+                    <strong>6. Natural Language Processing (NLP)</strong>
+                    <p>Tokenisasi, embedding, model Transformer, dan Hugging Face.</p>
+                </div>
+                <div class="step">
+                    <strong>7. Model Deployment & API</strong>
+                    <p>Bangun REST API dengan FastAPI, dockerisasi, dan deploy ke cloud.</p>
+                </div>
+                <div class="step">
+                    <strong>8. MLOps & CI/CD untuk ML</strong>
+                    <p>Git, GitHub Actions, MLflow, dan pipeline otomatisasi.</p>
+                </div>
+                <div class="step">
+                    <strong>9. Monitoring & Evaluasi Model</strong>
+                    <p>Deteksi data drift, concept drift, dan performa inference.</p>
+                </div>
+                <div class="step">
+                    <strong>10. Proyek Portofolio End-to-End</strong>
+                    <p>Bangun aplikasi AI nyata (klasifikasi gambar, chatbot, atau sistem rekomendasi) + dokumentasi.</p>
+                </div>
+            </div>
+            <div class="badge-list">
+                <span>🎓 1.250+ siswa</span>
+                <span>⭐ 4.8 rating</span>
+                <span>📚 45 modul</span>
+                <span>🏆 3 proyek akhir</span>
+            </div>
+        </div>
+
+        <!-- sidebar kanan -->
+        <div class="sidebar">
+            <h4>📌 Ringkasan</h4>
+            <div class="info-row">🎯 10 langkah bertahap</div>
+            <div class="info-row">⏱️ Estimasi 8-10 minggu</div>
+            <div class="info-row">🏆 Hasil: 2-3 proyek portofolio</div>
+            <hr>
+            <h4>🛠️ Tools yang dipelajari</h4>
+            <div class="tool-tags">
+                <span>Python</span><span>Pandas/NumPy</span><span>Scikit-learn</span>
+                <span>TensorFlow</span><span>PyTorch</span><span>Hugging Face</span>
+                <span>FastAPI</span><span>Docker</span><span>MLflow</span>
+            </div>
+            <div class="note">
+                💡 Tips: Kerjakan satu langkah setiap minggu, praktik langsung dengan kode, dan bangun portofolio di GitHub.
+            </div>
+            <a href="#" class="btn-download" onclick="alert('Silakan registrasi untuk download panduan lengkap'); return false;">
+                📥 Download Roadmap PDF
+            </a>
+            <p class="footer-credit" style="margin-top: 12px;">✨ Statis — fokus pada langkah & panduan</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 LearnHub — Belajar AI Engineer dari dasar hingga mahir.</p>
+    <p class="footer-credit">📧 hello@learnhub.id | 🌐 #JadiAIEngineer</p>
+</footer>
+
+<!-- Script JS diseragamkan seperti halaman Gen AI dan MLOps -->
+<script>
+    // Interaksi sederhana untuk semua link navigasi (sama seperti versi Gen AI)
+    document.querySelectorAll('.nav-links a, .navbar-brand').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Halaman AI Engineer Bootcamp (versi langkah-langkah).');
+        });
+    });
+    // Khusus tombol daftar juga sama
+    const daftarBtn = document.querySelector('.btn-daftar');
+    if(daftarBtn) {
+        daftarBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Halaman AI Engineer Bootcamp (versi langkah-langkah).');
+        });
+    }
+</script>
+</body>
+</html>

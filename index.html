@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarCodingID - Platform Belajar Coding</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fc;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2563eb !important;
+        }
+
+        .navbar-brand i {
+            color: #2563eb;
+            margin-right: 8px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover {
+            color: #2563eb !important;
+        }
+
+        .btn-daftar {
+            background-color: #2563eb;
+            color: white;
+            border-radius: 25px;
+            padding: 8px 25px;
+            font-weight: 500;
+            border: none;
+        }
+
+        .btn-daftar:hover {
+            background-color: #1d4ed8;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e8f0fe 0%, #dbeafe 100%);
+            padding: 80px 0;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: #2563eb;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .btn-mulai {
+            background-color: #2563eb;
+            color: white;
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: 600;
+            border: none;
+            margin-right: 15px;
+        }
+
+        .btn-mulai:hover {
+            background-color: #1d4ed8;
+            color: white;
+        }
+
+        .btn-kurikulum {
+            background-color: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            border-radius: 30px;
+            padding: 10px 33px;
+            font-weight: 600;
+        }
+
+        .btn-kurikulum:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        /* Additional Stats Section */
+        .additional-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .additional-stats h5 {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        .additional-stats .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        .additional-stats .impact-text {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        /* Section */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 50px;
+        }
+
+        /* Card Kelas - tambahan untuk kelas unggulan */
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .card-icon {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            padding: 30px;
+            text-align: center;
+        }
+        .card-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .badge-level {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .badge-pemula {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        .badge-menengah {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+        .badge-lanjut {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+        }
+        .course-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .course-desc {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .price-free {
+            color: #10b981;
+        }
+        .price-paid {
+            color: #2563eb;
+        }
+        .btn-detail {
+            background-color: transparent;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+            border-radius: 25px;
+            padding: 8px 20px;
+            width: 100%;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-detail:hover {
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Fitur */
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f0fe;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: #2563eb;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Testimoni */
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .rating {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: #4b5563;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Additional styles for new elements */
+        .code-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .code-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-code {
+            font-size: 4rem;
+            color: #2563eb;
+        }
+        .about-text {
+            font-size: 1.1rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        .quote-card {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .quote-icon {
+            font-size: 3rem;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .quote-text {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+        .quote-hr {
+            background: white;
+            opacity: 0.3;
+            width: 50px;
+            height: 2px;
+            border: none;
+            margin: 20px auto;
+        }
+        .btn-close-white {
+            filter: brightness(0) invert(1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-code"></i> BelajarCodingID
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kelas">Kelas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fitur">Fitur</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimoni">Testimoni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+                </ul>
+                <a href="daftar.html" class="btn btn-daftar ms-3">Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Belajar Coding <span>Asyik & Praktis</span></h1>
+                    <p class="hero-text">Platform belajar coding dengan metode langsung praktek. Dari nol sampai bisa bikin website sendiri. Dapatkan bimbingan mentor dan komunitas yang suportif.</p>
+                    <div>
+                        <a href="#kelas" class="btn btn-mulai">Mulai Belajar Gratis</a>
+                        <a href="#kelas" class="btn btn-kurikulum">Lihat Kelas</a>
+                    </div>
+                    <div class="row stat-box">
+                        <div class="col-4">
+                            <div class="stat-number">5000+</div>
+                            <div>Siswa Aktif</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">120+</div>
+                            <div>Total Kelas</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-number">99%</div>
+                            <div>Siswa Puas</div>
+                        </div>
+                    </div>
+                    <div class="row additional-stats">
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <div class="stat-number">10,000+</div>
+                            <h5>Total Siswa</h5>
+                            <p class="impact-text">Telah bergabung dan belajar</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <div class="stat-number">3,500+</div>
+                            <h5>Total Alumni</h5>
+                            <p class="impact-text">Telah menyelesaikan kelas dan berkarya</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="stat-number">200+</div>
+                            <h5>Mitra Perusahaan</h5>
+                            <p class="impact-text">Telah mempercayakan rekrutmen</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="code-card">
+                        <i class="fas fa-laptop-code icon-code"></i>
+                        <h3 class="mt-3">Ready to Code</h3>
+                        <p class="text-muted">Mulai perjalanan coding-mu sekarang juga!</p>
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark p-2 mx-1"><i class="fab fa-html5 text-danger"></i> HTML</span>
+                            <span class="badge bg-light text-dark p-2 mx-1"><i class="fab fa-css3-alt text-primary"></i> CSS</span>
+                            <span class="badge bg-light text-dark p-2 mx-1"><i class="fab fa-js text-warning"></i> JS</span>
+                            <span class="badge bg-light text-dark p-2 mx-1"><i class="fab fa-python"></i> Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kelas Unggulan Section (tambah lebih banyak kelas tanpa mengubah struktur) -->
+    <section id="kelas" class="py-5">
+        <div class="container">
+            <h2 class="section-title">📚 Kelas Unggulan</h2>
+            <p class="section-subtitle">Pilih kelas sesuai minatmu, semua materi mudah dipahami</p>
+            <div class="row g-4">
+                <!-- AI Engineer (sudah ada) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-pemula">Pemula</span>
+                            <h4 class="course-title">AI Engineer</h4>
+                            <p class="course-desc">Belajar komprehensif untuk menjadi AI Engineer profesional. Kuasai ML, DL, NLP, dan deployment model AI.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 42 jam</span><span><i class="fas fa-star text-warning"></i> 4.86</span><span><i class="fas fa-book"></i> 39 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp499.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="NDO.html" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gen AI Engineer -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-menengah">Menengah</span>
+                            <h4 class="course-title">Gen AI Engineer</h4>
+                            <p class="course-desc">Fokus pada generative AI, LLM, prompt engineering, dan aplikasi AI generatif canggih.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 56 jam</span><span><i class="fas fa-star text-warning"></i> 4.95</span><span><i class="fas fa-book"></i> 45 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp699.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="gen.html" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- MLOps Engineer -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-lanjut">Lanjut</span>
+                            <h4 class="course-title">MLOps Engineer</h4>
+                            <p class="course-desc">Deployment, monitoring, CI/CD pipeline untuk machine learning di produksi.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 60 jam</span><span><i class="fas fa-star text-warning"></i> 4.92</span><span><i class="fas fa-book"></i> 52 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp799.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="mlops.html" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Web Developer -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-lanjut">Lanjut</span>
+                            <h4 class="course-title">Web Developer</h4>
+                            <p class="course-desc">Pembuatan website responsif dengan HTML, CSS, dan JavaScript.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 60 jam</span><span><i class="fas fa-star text-warning"></i> 4.92</span><span><i class="fas fa-book"></i> 52 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp799.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="web.html" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Data Scientist (kelas tambahan) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-menengah">Menengah</span>
+                            <h4 class="course-title">Data Scientist</h4>
+                            <p class="course-desc">Analisis data, visualisasi, machine learning, dan pengambilan keputusan berbasis data.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 48 jam</span><span><i class="fas fa-star text-warning"></i> 4.89</span><span><i class="fas fa-book"></i> 46 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp649.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="#" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frontend Developer (kelas tambahan) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fab fa-react"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-pemula">Pemula</span>
+                            <h4 class="course-title">Frontend Developer</h4>
+                            <p class="course-desc">HTML, CSS, JavaScript, React JS, dan integrasi API untuk antarmuka modern.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 40 jam</span><span><i class="fas fa-star text-warning"></i> 4.94</span><span><i class="fas fa-book"></i> 42 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp549.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="#" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Backend Developer (kelas tambahan) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="card-icon"><i class="fas fa-server"></i></div>
+                        <div class="card-body">
+                            <span class="badge-level badge-menengah">Menengah</span>
+                            <h4 class="course-title">Backend Developer</h4>
+                            <p class="course-desc">Node.js, Express, database, REST API, dan autentikasi untuk server-side.</p>
+                            <div class="course-info"><span><i class="far fa-clock"></i> 44 jam</span><span><i class="fas fa-star text-warning"></i> 4.88</span><span><i class="fas fa-book"></i> 44 Modul</span></div>
+                            <div class="d-flex justify-content-between align-items-center mb-3"><span class="price price-paid">Rp599.000</span><span class="text-muted small"><i class="fas fa-certificate"></i> Sertifikat</span></div>
+                            <a href="#" class="btn-detail">Lihat Kelas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Unggulan (section baru) -->
+    <section id="fitur" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">✨ Fitur Unggulan</h2>
+            <p class="section-subtitle">Belajar semakin nyaman dengan berbagai fitur eksklusif</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h4 class="feature-title">Mentor Berpengalaman</h4>
+                        <p class="text-muted">Belajar langsung dari praktisi industri yang sudah terbukti di bidangnya.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h4 class="feature-title">Proyek Nyata</h4>
+                        <p class="text-muted">Kerjakan proyek sesuai studi kasus industri untuk menambah portofolio.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h4 class="feature-title">Komunitas Aktif</h4>
+                        <p class="text-muted">Diskusi dan kolaborasi dengan ribuan siswa lainnya via grup diskusi.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                        <h4 class="feature-title">Sertifikat Resmi</h4>
+                        <p class="text-muted">Dapatkan sertifikat yang diakui industri setelah menyelesaikan kelas.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                        <h4 class="feature-title">Materi Terupdate</h4>
+                        <p class="text-muted">Kurikulum selalu diperbarui mengikuti tren teknologi terkini.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                        <h4 class="feature-title">Akses Seumur Hidup</h4>
+                        <p class="text-muted">Belajar kapan saja, di mana saja dengan akses yang tidak terbatas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni (section baru) -->
+    <section id="testimoni" class="py-5">
+        <div class="container">
+            <h2 class="section-title">💬 Apa Kata Mereka?</h2>
+            <p class="section-subtitle">Ribuan siswa telah merasakan manfaat belajar di BelajarCodingID</p>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">"Kelas AI Engineer sangat lengkap. Saya bisa memahami konsep ML sampai deployment. Mentornya juga responsif!"</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">A</div>
+                            <div><strong>Andi Saputra</strong><br><small>AI Engineer di TechCorp</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">"Sebagai pemula, saya sangat terbantu dengan metode praktis dan proyek nyata. Sekarang saya sudah bekerja sebagai frontend developer!"</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">B</div>
+                            <div><strong>Budi Santoso</strong><br><small>Frontend Dev, Startup</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">"Kursus MLOps membuka wawasan saya tentang deployment dan monitoring model. Materi up-to-date dan sangat aplikatif."</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">C</div>
+                            <div><strong>Cindy Wardani</strong><br><small>Data Scientist</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Tentang Kami</h2>
+                    <p class="about-text">
+                        BelajarCodingID hadir sejak 2022 dengan misi membuat belajar coding lebih mudah, terjangkau, dan menyenangkan untuk semua orang.
+                    </p>
+                    <div class="mt-4">
+                        <div class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Kurikulum update sesuai industri</div>
+                        <div class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Mentor berpengalaman & ramah</div>
+                        <div class="mb-3"><i class="fas fa-check-circle text-primary me-2"></i> Garansi uang kembali 30 hari</div>
+                    </div>
+                    <a href="#" class="btn btn-mulai mt-3"><i class="fab fa-bootstrap me-2"></i> Gabung Sekarang</a>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="quote-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p class="quote-text">
+                            BelajarCodingID adalah platform yang membantu pemula menjadi developer profesional melalui metode praktis dan komunitas yang supportif.
+                        </p>
+                        <hr class="quote-hr">
+                        <p class="mb-0">— Tim BelajarCodingID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (perbaiki teks ikon media sosial) -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <h4 class="footer-title"><i class="fas fa-code me-2"></i> BelajarCodingID</h4>
+                    <p>Platform belajar coding online dengan metode praktis dan komunitas yang suportif. #NgodingAsyik</p>
+                    <div class="mt-3">
+                        <a href="https://www.instagram.com/dicoding/?hl=en" class="text-white me-3 opacity-75"><i class="fab fa-instagram fs-5"></i>instagram</a>
+                        <a href="https://x.com/dicoding" class="text-white me-3 opacity-75"><i class="fab fa-twitter fs-5"></i>twitter</a>
+                        <a href="https://github.com/indrafebriyansah9-bot/WEB-PROGRAMING/settings/pages" class="text-white me-3 opacity-75"><i class="fab fa-github fs-5"></i>github</a>
+                        <a href="#" class="text-white opacity-75"><i class="fab fa-youtube fs-5"></i>youtube</a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="footer-title">Belajar</h6>
+                    <a href="https://www.dicoding.com/blog/panduan-lengkap-belajar-coding-html-untuk-pemula/" class="footer-link">HTML & CSS</a>
+                    <a href="https://www.dicoding.com/blog/panduan-lengkap-belajar-coding-javascript-untuk-pemula/" class="footer-link">JavaScript</a>
+                    <a href="https://www.dicoding.com/blog/panduan-lengkap-belajar-react-js-untuk-pemula/" class="footer-link">React JS</a>
+                    <a href="https://www.dicoding.com/blog/panduan-lengkap-belajar-python-untuk-pemula/" class="footer-link">Python</a>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h6 class="footer-title">Perusahaan</h6>
+                    <a href="https://x.com/dicoding" class="footer-link">Tentang Kami</a>
+                    <a href="karir.html" class="footer-link">Karir</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Kebijakan</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="footer-title">Kontak</h6>
+                    <a href="#" class="footer-link"><i class="fas fa-envelope me-2"></i> hello@belajarcoding.id</a>
+                    <a href="#" class="footer-link"><i class="fas fa-map-marker-alt me-2"></i> Yogyakarta, Indonesia</a>
+                </div>
+            </div>
+            <hr class="opacity-25">
+            <div class="text-center small">&copy; 2025 BelajarCodingID. Semua hak cipta dilindungi.</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
